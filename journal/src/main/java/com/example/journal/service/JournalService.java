@@ -40,7 +40,9 @@ public class JournalService {
 					.build();
 		
 		Journal savedJournal=journalRepo.save(journal);
-		return modelMapper.map(savedJournal, JournalResponseDTO.class);
+	JournalResponseDTO journalResponseDTO=	modelMapper.map(savedJournal,JournalResponseDTO.class);
+	journalResponseDTO.setAuthorName(savedJournal.getUser().getUsername());
+		return journalResponseDTO;
 		
 	}
 	
@@ -58,8 +60,21 @@ public class JournalService {
 	}
 
 	public JournalResponseDTO getJournalById(Long id) {
-		Journal journal=	journalRepo.findById(id).orElseThrow(()->new NotFoundException("User Not Found"));
+		Journal journal=	journalRepo.findById(id).orElseThrow(()->new NotFoundException("Article Not Found"));
 		return modelMapper.map(journal, JournalResponseDTO.class);
+	}
+
+	public List<JournalResponseDTO> getJounrnalOfUser(){
+		User authenticatedUser = userService.getAuthenticatedUser();
+		List<Journal> listOfJournalEntries = authenticatedUser.getListOfJournalEntries();
+		List<JournalResponseDTO> collect = listOfJournalEntries.stream().map(journal -> {
+		JournalResponseDTO journalResponseDTO=	modelMapper.map(journal, JournalResponseDTO.class);
+		journalResponseDTO.setAuthorName(journal.getUser().getUsername());
+		return journalResponseDTO;
+				}).collect(Collectors.toList());
+
+		return collect;
+
 	}
 	
 	

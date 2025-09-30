@@ -52,6 +52,11 @@ public class JournalController {
 	public ResponseEntity<JournalResponseDTO> getJournalById(@PathVariable Long id){
 		return ResponseEntity.status(HttpStatus.OK).body(journalService.getJournalById(id));
 	}
+
+	@GetMapping("/getByUsername")
+	public ResponseEntity<List<JournalResponseDTO>> getJournalByUsername(){
+		return ResponseEntity.status(HttpStatus.OK).body(journalService.getJounrnalOfUser());
+	}
 	
 	
 	
